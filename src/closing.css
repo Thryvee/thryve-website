@@ -1,0 +1,262 @@
+/* Let the last row of cards frame the entrance to the poster field. */
+#approach {
+  padding-bottom: 0;
+}
+.options ul {
+  border-bottom: 1px solid #0002;
+}
+.options .pill,
+.closing-actions .pill {
+  font-size: clamp(14px, 1.11vw, 32px);
+  height: 3.25em;
+  padding: 0 1.7em;
+}
+.options article:not(:last-child) .pill,
+.closing-actions .secondary {
+  background: #ffffff78;
+  border: 1px solid #0002;
+  color: var(--fg);
+  backdrop-filter: blur(15px);
+}
+.options article:not(:last-child) .pill:hover,
+.closing-actions .secondary:hover {
+  background: #fff;
+  border-color: var(--fg);
+}
+#start {
+  height: auto;
+  isolation: isolate;
+  text-align: center;
+  background: var(--bg);
+  padding: clamp(28px, 2.5vw, 80px) var(--pad) 21.5svh;
+}
+.posters,
+.posters canvas,
+.posters img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.posters {
+  overflow: hidden;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, black 11%);
+}
+.posters img {
+  inset: 0 auto auto 0;
+  width: 100px;
+  height: 141.5px;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+.posters canvas {
+  display: none;
+}
+.posters.accelerated canvas {
+  display: block;
+}
+.posters.accelerated img {
+  display: none;
+}
+.brief-note {
+  margin: 0 auto 34svh;
+  position: relative;
+  color: #6c6c70;
+  font-size: max(14px, 1.04vw);
+  line-height: 1.06;
+  max-width: 40em;
+  text-wrap: balance;
+}
+.brief-note a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+#start h2 {
+  position: relative;
+  font-size: min(6.945vw, 13.2svh);
+  letter-spacing: -0.014em;
+  color: var(--bg);
+  mix-blend-mode: difference;
+}
+#start .clip {
+  letter-spacing: inherit;
+}
+.invitation {
+  font-size: max(15px, 1.13vw);
+  font-weight: 560;
+  margin: min(3.1vw, 6svh) auto min(3.55vw, 7svh);
+  position: relative;
+}
+.invitation,
+.brief-note {
+  isolation: isolate;
+  width: fit-content;
+}
+.invitation::before,
+.brief-note::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -1.9em -4em;
+  background: var(--bg);
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 40%,
+    transparent 100%
+  );
+  z-index: -1;
+}
+.closing-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.83vw;
+  position: relative;
+}
+.closing-actions .pill {
+  min-width: 11.75em;
+  gap: 0.62em;
+}
+#footer {
+  background: #000;
+  color: var(--bg);
+  overflow: hidden;
+  padding: 4.55vw var(--pad) 2.2vw;
+  font-size: max(14px, 1.11vw);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 4.4fr repeat(3, 1.75fr) 2.25fr;
+  column-gap: 1.39vw;
+  margin-bottom: 6.8vw;
+  min-height: 14vw;
+}
+.footer-lead h2 {
+  font-size: 3.62vw;
+  line-height: 1;
+  margin-bottom: 0.42em;
+  letter-spacing: -0.03em;
+}
+.footer-lead button {
+  text-decoration: underline dashed #aaa 0.05em;
+  text-underline-offset: 0.19em;
+}
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.54em;
+  padding-top: 0.32em;
+}
+.footer-column h3,
+.footer-base {
+  font-size: max(13px, 1.045vw);
+  color: #99999f;
+}
+.footer-column button:hover,
+.footer-lead button:hover {
+  text-decoration: underline;
+}
+.footer-column button {
+  text-align: left;
+}
+.signature,
+.signature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.signature:hover {
+  text-decoration: none;
+}
+.footer-base {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 2.7vw;
+}
+.footer-base a {
+  justify-self: end;
+  color: var(--bg);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+@media (max-width: 960px) {
+  .options .pill {
+    padding-inline: 1.2em;
+  }
+  .footer-top {
+    grid-template-columns: 3fr repeat(3, 1.9fr) 2.3fr;
+    gap: 2vw;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #start {
+    padding-bottom: 23svh;
+  }
+  .brief-note {
+    margin-bottom: 24svh;
+    line-height: 1.22;
+    max-width: 29em;
+  }
+  #start h2 {
+    font-size: min(12.4vw, 10svh);
+  }
+  .invitation {
+    margin: 4.3svh auto;
+    max-width: 22em;
+    text-wrap: balance;
+  }
+  .closing-actions {
+    gap: 2vw;
+    flex-wrap: wrap;
+  }
+  .closing-actions .pill {
+    min-width: 0;
+    font-size: clamp(12px, 3.47vw, 18px);
+    padding-inline: 1.25em;
+    gap: 0.46em;
+    height: 3.5em;
+  }
+  #footer {
+    padding-block: 9vw 6vw;
+  }
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10vw 2vw;
+    margin-bottom: 12vw;
+  }
+  .footer-lead {
+    grid-column: 1/-1;
+  }
+  .footer-lead h2 {
+    font-size: 9vw;
+  }
+  .footer-column {
+    gap: 0.9em;
+    font-size: clamp(14px, 3.6vw, 17px);
+  }
+  .footer-column h3 {
+    font-size: inherit;
+  }
+  .footer-base {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 6vw;
+  }
+  .footer-base span:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #start h2 {
+    font-size: 11.5svh;
+  }
+  .brief-note {
+    margin-bottom: 27svh;
+  }
+  .closing-actions .pill {
+    font-size: 13px;
+  }
+}

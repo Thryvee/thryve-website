@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="672" viewBox="0 0 672 672" role="img" aria-label="THRYVE">
+  <rect width="672" height="672" rx="134" fill="#000"/>
+  <g transform="translate(-91 -100)">
+  <defs>
+    <linearGradient id="fold" x1="0" x2="1" y1=".7" y2=".2">
+      <stop stop-color="#cecfbe"/><stop offset="1" stop-color="#f8f8ec"/>
+    </linearGradient>
+    <linearGradient id="tail" x1=".1" x2="1" y1=".8" y2=".2">
+      <stop stop-color="#cecfbe"/><stop offset=".44" stop-color="#cecfbe"/><stop offset="1" stop-color="#f8f8ec"/>
+    </linearGradient>
+  </defs>
+  <g fill="#fff">
+    <path fill="url(#tail)" d="M430 688C464 691 527 682 562 641C642 565 675 481 675 351C720 437 728 531 683 605C644 669 579 713 510 712C478 712 445 700 430 688Z"/>
+    <path fill="url(#fold)" d="M218 487C187 449 193 399 205 379C235 333 295 318 329 317C364 316 414 327 452 342L380 263L213 277L151 373L166 475Z"/>
+    <path fill="url(#fold)" d="M456 433C405 491 341 551 345 596C347 626 357 651 379 663L301 637L283 571L410 454Z"/>
+    <path d="M693 176C670 207 621 266 632 286C686 358 699 430 684 493C666 575 604 653 533 682C506 693 466 698 436 685C474 687 534 686 558 649C619 554 582 458 516 388C484 354 431 325 362 301C294 278 252 285 226 311C178 357 182 435 201 471C213 503 244 516 279 517C344 517 389 455 428 433H456C402 482 309 550 307 592C305 617 336 647 379 663C364 680 334 657 295 655C246 652 208 678 184 681C199 651 222 607 215 580C206 543 141 452 141 378C141 270 223 161 361 161C440 161 520 189 582 238C601 240 662 178 693 176Z"/>
+  </g>
+  </g>
+</svg>

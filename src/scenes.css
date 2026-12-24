@@ -1,0 +1,688 @@
+#home #campaign {
+  top: 3250svh;
+}
+#home #devices {
+  top: 3800svh;
+}
+#home #formats {
+  top: 4090svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home #campaign {
+    top: 1400svh;
+  }
+  #home #devices {
+    top: 1800svh;
+  }
+  #home #formats {
+    top: 2000svh;
+  }
+}
+.campaign .brief-card {
+  position: absolute;
+  left: var(--pad);
+  bottom: 2.7%;
+  width: 23.55vw;
+  border: 1px solid #0001;
+  border-radius: 1.3vw;
+  overflow: hidden;
+  font-size: min(1.04vw, 2.1svh);
+  display: flex;
+  flex-direction: column;
+}
+.brief-head {
+  display: flex;
+  align-items: center;
+  padding: 1.15em;
+  gap: 0.5em;
+  border-bottom: 1px solid #0001;
+  white-space: nowrap;
+}
+.brief-card .brief-head strong {
+  font-size: 1.04em;
+}
+.brief-head > span:last-child {
+  margin-left: auto;
+  color: #888;
+}
+.discipline:before {
+  content: "×　";
+  color: #aaa;
+}
+.brief-card button {
+  margin: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #222;
+  border-radius: 1em;
+  padding: 0.5em 0.5em 0.5em 1em;
+  gap: 0.5em;
+  text-align: left;
+}
+.brief-card button b {
+  display: grid;
+  place-content: center;
+  width: 2em;
+  height: 2em;
+  padding: 0;
+  flex: none;
+}
+.brief-card button:hover {
+  background: var(--bg);
+}
+.typing:after {
+  content: "";
+  margin-left: 0.2em;
+  border-right: 0.12em solid;
+  animation: blink 0.8s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.conversation {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 1.15em;
+}
+.lines {
+  background: #e9e9eb;
+  width: 63%;
+  border-radius: 1em;
+  height: 0.68em;
+  position: absolute;
+  top: 1.5em;
+}
+.lines:after {
+  content: "";
+  background: inherit;
+  border-radius: inherit;
+  width: 68%;
+  position: absolute;
+  top: 1.2em;
+  height: 100%;
+}
+.turn {
+  position: absolute;
+  inset: 0;
+}
+.prompt {
+  background: var(--fg);
+  color: white;
+  padding: 0.64em 0.94em;
+  border-radius: 1.6em;
+  width: fit-content;
+  max-width: 96%;
+  margin-left: auto;
+}
+.sample {
+  display: flex;
+  align-items: center;
+  margin: 1.35em 0 1.1em;
+  gap: 0.7em;
+  color: #888;
+  line-height: 1.35;
+}
+.sample img {
+  width: 3em;
+  height: 3em;
+  object-fit: cover;
+  border-radius: 0.6em;
+}
+.campaign .reel,
+.warp,
+.screens,
+.handsets,
+.formats {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.handsets {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  visibility: inherit;
+  perspective: 1600px;
+}
+.handsets canvas {
+  width: 100%;
+  height: 100%;
+}
+.notice,
+.badge {
+  position: absolute;
+  border-radius: 4em;
+  box-shadow: 0 0.4em 2em #0002;
+  padding: 0.55em 1.2em;
+  font-size: 1.52cqw;
+  white-space: nowrap;
+}
+.notice {
+  left: 48.5%;
+  top: 71%;
+  translate: -50%;
+  background: white;
+}
+.badge img {
+  width: 5em;
+}
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  background: #1d1d1f;
+  color: white;
+  font-size: 1.2cqw;
+}
+.thumbs > div.picked {
+  box-shadow: 0 0 0 0.14em #1d1d1f;
+}
+.dummy {
+  height: min(30vw, 61%);
+  aspect-ratio: 0.48;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #eee;
+  border: 0.6svh solid #111;
+  box-shadow: 0 0 0 0.25svh #bfbfbf;
+  border-radius: 16%/8%;
+  overflow: hidden;
+}
+.dummy:before {
+  content: "9:41　　　　　　　　　 •••";
+  background: url(/thryve.svg) center / 40% auto no-repeat;
+  font-size: min(1.2vw, 1.6svh);
+  white-space: pre;
+  font-weight: 600;
+}
+.dummy > img {
+  width: 76%;
+  border: 1svh solid black;
+}
+.dummy > div {
+  position: absolute;
+  inset: 31% 0 0;
+  background: #fff;
+  border-radius: 6% 6% 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  padding-top: 27%;
+}
+.dummy > div:before {
+  content: "Collection";
+  position: absolute;
+  left: 7%;
+  top: 7%;
+}
+.dummy > div img {
+  width: 41%;
+  height: 65%;
+  object-fit: cover;
+}
+.screens h2,
+.formats h2,
+#approach h2,
+.number {
+  font-size: min(6.94vw, 13.2svh);
+  letter-spacing: -0.035em;
+}
+.screens h2 {
+  position: absolute;
+  top: 4.8%;
+  left: var(--pad);
+}
+.screens h2 span,
+.formats h2 span {
+  display: block;
+  white-space: pre;
+}
+.screens i,
+.formats h2 i {
+  font-style: normal;
+  display: inline-block;
+}
+.screen-copy,
+.format-notes,
+#approach > p,
+.options li {
+  font-size: min(1.14vw, 2.3svh);
+  font-weight: 560;
+}
+.screen-copy {
+  position: absolute;
+  bottom: 4.5%;
+  left: 74%;
+  width: 16.3%;
+}
+.screen-copy p + p {
+  margin-top: 0.9em;
+}
+.format-copy {
+  position: absolute;
+  left: var(--pad);
+  top: 48.5%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: start;
+  gap: min(3.4vw, 6.7svh);
+}
+.switcher {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  background: white;
+  padding: 0.26em;
+  border-radius: 4em;
+  box-shadow: 0 0.5em 1.8em #1919231c;
+  align-items: center;
+  font-size: min(1.05vw, 2.1svh);
+}
+.switcher button {
+  position: relative;
+  padding: 0.5em 0.95em;
+  border-radius: inherit;
+  color: #808082;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.switcher button:hover {
+  color: #111;
+}
+.switcher button[aria-pressed="true"] {
+  color: white;
+}
+.switcher i {
+  position: absolute;
+  inset: 0.26em auto 0.26em 0;
+  background: var(--fg);
+  border-radius: inherit;
+  transition:
+    transform 0.36s cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 0.36s;
+}
+.quality {
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+  margin-top: -0.7vw;
+}
+.quality span {
+  color: #838384;
+  margin-left: 1.45vw;
+  font-size: min(1.05vw, 2.1svh);
+}
+.format-notes {
+  display: flex;
+  gap: 2.5vw;
+}
+.format-notes p {
+  width: 21vw;
+}
+.proof {
+  position: absolute;
+  top: 48.5%;
+  left: 76.95%;
+  width: min(37.1vw, 75svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  perspective: 80vw;
+  container-type: inline-size;
+}
+.bounds,
+.bounds:before,
+.crop,
+.crop canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.bounds,
+.bounds:before {
+  width: 100%;
+  height: 56.25%;
+  border: 1px dashed #1d1d1f55;
+  border-radius: 1.35vw;
+}
+.bounds:before {
+  content: "";
+  width: 82%;
+  height: 146%;
+}
+.crop {
+  background: black;
+  overflow: hidden;
+  border-radius: 1.35vw;
+  transition:
+    width 0.52s cubic-bezier(0.25, 0.72, 0.3, 1),
+    height 0.52s cubic-bezier(0.25, 0.72, 0.3, 1);
+}
+.crop canvas {
+  width: 100cqw;
+  height: 100cqw;
+}
+#approach {
+  height: auto;
+  display: grid;
+  justify-items: center;
+  padding: 5vw var(--pad) 9vw;
+  gap: 2.5vw;
+}
+#approach h2,
+#approach > p {
+  text-align: center;
+}
+.engagement {
+  font-size: clamp(14px, 1.05vw, 28px);
+}
+.engagement button {
+  width: 6.6em;
+  padding: 0.64em;
+}
+.engagement i {
+  width: 6.6em;
+  left: 0.26em;
+}
+.engagement:has(button:last-child[aria-pressed="true"]) i {
+  transform: translateX(100%);
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4vw;
+  width: 100%;
+}
+.options article {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border: 1px solid #0002;
+  border-radius: 1.35vw;
+  padding: 1.94vw;
+}
+.options article:last-child {
+  border: 1.5px solid;
+}
+.options small,
+.options p {
+  font-size: max(14px, 1.05vw);
+}
+.options h3 {
+  font-size: 3.58vw;
+  letter-spacing: -0.03em;
+  margin: 0.3em 0 0.55em;
+  min-height: 2em;
+}
+.options p {
+  color: #727276;
+  margin: 0.7em 0 1.8em;
+}
+.options ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+  margin-bottom: 2em;
+}
+.options li {
+  border-top: 1px solid #0002;
+  padding: 0.82em 0;
+  font-size: max(14px, 1.13vw);
+}
+.options button {
+  margin-top: auto;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .campaign .brief-card {
+    width: 91%;
+    border-radius: 16px;
+    font-size: min(3.6vw, 1.82svh);
+    bottom: 2%;
+  }
+  .brief-head {
+    padding: 0.8em 1em;
+  }
+  .brief-card button {
+    margin: 0.6em 0.8em;
+    padding: 0.3em 0.3em 0.3em 0.9em;
+  }
+  .brief-card button b {
+    height: 1.8em;
+    width: 1.8em;
+  }
+  .sample {
+    margin: 0.8em 0;
+  }
+  .screens h2,
+  .formats h2,
+  #approach h2 {
+    font-size: min(11.8vw, 6.7svh);
+  }
+  .screen-copy {
+    bottom: 4%;
+    left: var(--pad);
+    width: 91%;
+    display: flex;
+    gap: 5vw;
+    font-size: min(3.55vw, 1.95svh);
+  }
+  .screen-copy p + p {
+    margin: 0;
+  }
+  .screen-copy p {
+    width: 43vw;
+  }
+  .format-copy {
+    top: 4%;
+    translate: 0;
+    gap: 2vh;
+    width: 91%;
+    justify-items: center;
+    text-align: center;
+  }
+  .quality {
+    margin-top: 0;
+    gap: 1.3vw;
+  }
+  .quality span,
+  .switcher {
+    font-size: min(3.4vw, 1.9svh);
+  }
+  .switcher button {
+    padding: 0.55em 0.72em;
+  }
+  .format-notes {
+    position: absolute;
+    top: 79svh;
+    gap: 4vw;
+    font-size: min(3.55vw, 1.9svh);
+    text-align: left;
+  }
+  .format-notes p {
+    width: 42vw;
+  }
+  .proof {
+    width: min(87vw, 44svh);
+    left: 50%;
+    top: 57%;
+  }
+  .crop,
+  .bounds,
+  .bounds:before {
+    border-radius: 13px;
+  }
+  #approach {
+    padding-block: 10svh;
+    gap: 5vw;
+  }
+  #approach > p {
+    font-size: 3.6vw;
+  }
+  .options {
+    grid-template-columns: 1fr;
+    gap: 4vw;
+  }
+  .options article {
+    padding: 6vw;
+    border-radius: 5vw;
+  }
+  .options h3 {
+    font-size: 9vw;
+    min-height: 0;
+  }
+  .number {
+    font-size: 17vw;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .campaign .brief-card {
+    width: 36%;
+    left: 60%;
+    font-size: 2.7svh;
+  }
+  .campaign .brief-card.expanded {
+    left: 4%;
+  }
+  .brief-head {
+    padding: 0.6em;
+  }
+}
+
+@keyframes drift-pill {
+  from {
+    translate: 0 -0.36em;
+  }
+  to {
+    translate: 0 0.36em;
+  }
+}
+.tags button {
+  animation: drift-pill 2.2s ease-in-out infinite alternate;
+}
+.tags button:nth-child(even) {
+  animation-delay: -1.7s;
+}
+.tags button:nth-child(3) {
+  animation-delay: -0.9s;
+}
+.tags button:nth-child(4) {
+  animation-delay: -0.5s;
+}
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .screen-copy {
+    font-size: 1.9svh;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .screens h2,
+  .formats h2 {
+    font-size: 9.5svh;
+  }
+  .screen-copy {
+    bottom: 6%;
+    width: 22%;
+    left: 74%;
+    display: block;
+    font-size: 3svh;
+  }
+  .screen-copy p {
+    width: auto;
+  }
+  .screen-copy p + p {
+    margin-top: 0.8em;
+  }
+  .proof {
+    width: 39vw;
+    left: 76%;
+    top: 50%;
+  }
+  .format-copy {
+    top: 50%;
+    translate: 0 -50%;
+    width: 50%;
+    display: grid;
+    justify-items: start;
+    text-align: left;
+    gap: 4svh;
+  }
+  .format-notes {
+    position: static;
+    font-size: 3svh;
+    width: 100%;
+    gap: 1em;
+  }
+  .quality span,
+  .switcher {
+    font-size: 2.9svh;
+  }
+  .brief-card .conversation {
+    font-size: 0.9em;
+  }
+}
+
+/* Only the example inside the project brief takes over the studio. */
+.journey-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.journey-steps {
+  position: absolute;
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(3px, 0.7vw, 12px);
+  visibility: hidden;
+  font-weight: 550;
+  font-size: clamp(12px, 1.16vw, 23px);
+}
+.journey-steps button {
+  color: #67676d;
+  padding: 0.7em 0;
+  min-height: min(44px, 8svh);
+  position: relative;
+  border-top: 2px solid #dcdce1;
+}
+.journey-steps button[aria-pressed="true"],
+.journey-steps button:hover {
+  color: var(--fg);
+  border-color: var(--stage-accent);
+}
+.journey-steps button:focus-visible {
+  outline-offset: 1px;
+}
+.journey-summary {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .journey-steps {
+    font-size: clamp(11px, 3.25vw, 17px);
+  }
+  .journey-steps button {
+    min-height: min(44px, 6.9svh);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .journey-steps {
+    font-size: clamp(10px, 1.72vw, 14px);
+  }
+  .journey-steps button {
+    min-height: 8svh;
+    padding: 0.45em 0;
+  }
+}
