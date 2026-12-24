@@ -5,7 +5,7 @@ const script = [
     "Lead with the leather coat.",
     "Acquisition",
     "Paid social · Launch ad",
-    "₹6,000 brings 1,200 shoppers to the store.",
+    "US$6,000 brings 1,200 shoppers to the store.",
     3,
   ],
   [
@@ -26,7 +26,7 @@ const script = [
     "Scale the winning ad.",
     "Scaling",
     "Budget · Cost per order",
-    "Twice the orders at the same ₹500 each.",
+    "Twice the orders at the same US$500 each.",
     3,
   ],
 ];
