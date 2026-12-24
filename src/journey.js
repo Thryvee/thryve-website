@@ -3,7 +3,7 @@
 const stages = [
   [
     "#e44723",
-    "Example paid ad for the Outer leather coat. 60,000 impressions and 1,200 store visits at ₹5 per visit.",
+    "Example paid ad for the Outer leather coat. 60,000 impressions and 1,200 store visits at US$5 per visit.",
   ],
   [
     "#8242e4",
@@ -15,7 +15,7 @@ const stages = [
   ],
   [
     "#e44723",
-    "Example budget increase. Daily spend rises from ₹6,000 to ₹12,000. Orders grow from 12 to 24 at ₹500 each.",
+    "Example budget increase. Daily spend rises from US$6,000 to US$12,000. Orders grow from 12 to 24 at US$500 each.",
   ],
 ];
 const ink = "#181819",
@@ -173,7 +173,7 @@ export function paintJourney(
     rect(280, 66, 334, 1, line);
     type("Store visits", 280, 105, label, 480, dim);
     const grow = enter(0.05, 0.94);
-    type(Math.round(1200 * grow).toLocaleString("en-IN"), 278, 161, 54, 550);
+    type(Math.round(1200 * grow).toLocaleString("en-US"), 278, 161, 54, 550);
     const samples = [
       0, 0.045, 0.06, 0.16, 0.19, 0.24, 0.27, 0.38, 0.39, 0.45, 0.59, 0.62,
       0.67, 0.68, 0.77, 0.85, 1,
@@ -204,8 +204,8 @@ export function paintJourney(
     rect(280, 307, 334, 1, line);
     type("Impressions", 280, 336, small, 500, dim);
     type("Cost per visit", 470, 336, small, 500, dim);
-    type(Math.round(60000 * grow).toLocaleString("en-IN"), 280, 374, 32, 550);
-    type("₹5", 470, 374, 32, 550);
+    type(Math.round(60000 * grow).toLocaleString("en-US"), 280, 374, 32, 550);
+    type("$5", 470, 374, 32, 550);
   }
   if (index === 1) {
     // Carry the very same coat out of the ad and into the store window.
@@ -262,7 +262,7 @@ export function paintJourney(
       307,
       serif,
     );
-    type("₹12,000", 317, 154, 23, 500);
+    type("$12,000", 317, 154, 23, 500);
     dot(327, 193, 10, "#243638");
     type("Ink black", 347, 200, label, 500);
     type("Relaxed fit", 616, 200, small, 450, dim, "right");
@@ -373,10 +373,10 @@ export function paintJourney(
   if (index === 3) {
     // Increase spend on the winning ad while watching unit economics.
     rect(0, 0, 640, 400, "#1b1b1c");
-    type("Daily ad spend", 27, 46, 23, 550, paper);
+    type("Daily ad spend · USD", 27, 46, 23, 550, paper);
     example(612, 45, true);
     const grow = enter(0.08, 0.8);
-    type("₹6,000", 25, 110, 44, 500, "#bcbcbc");
+    type("$6,000", 25, 110, 44, 500, "#bcbcbc");
     path(
       [
         [178, 94],
@@ -395,7 +395,7 @@ export function paintJourney(
       3,
     );
     type(
-      "₹" + Math.round(6000 + grow * 6000).toLocaleString("en-IN"),
+      "$" + Math.round(6000 + grow * 6000).toLocaleString("en-US"),
       234,
       110,
       44,
@@ -405,8 +405,8 @@ export function paintJourney(
     rect(27, 134, 586, 1, "#434344");
     type("Orders per day", 27, 173, label, 500, "#e8e8e9");
     type("12 → " + Math.round(12 + grow * 12), 27, 218, 35, 520, paper);
-    type("Cost per order", 27, 263, label, 500, "#e8e8e9");
-    type("₹500", 27, 306, 35, 520, paper);
+    type("Cost per order · USD", 27, 263, label, 500, "#e8e8e9");
+    type("$500", 27, 306, 35, 520, paper);
     const bars = [12, 12, 13, 14, 15, 15, 17, 19, 20, 21, 23, 24];
     bars.forEach((value, i) => {
       const amt =
