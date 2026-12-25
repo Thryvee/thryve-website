@@ -1,3 +1,7 @@
+import Information from "./Information.jsx";
+import { information } from "./information";
+import Local from "./Local.jsx";
+import { localSlug } from "./locationData";
 import { useLayoutEffect, useState, useRef } from "react";
 import { ServicePage, Missing } from "./Editorial";
 import { specialties } from "./services";
@@ -110,13 +114,16 @@ function Footer({ open, consent, detail }) {
             Start a project ↗
           </button>
           <address>
+            <span>Serving Delhi &amp; Noida</span>
             <a href="mailto:info@thhryve.com">info@thhryve.com</a>
             <a href="tel:+918002261848">+91 80022 61848</a>
           </address>
         </div>
         <div className="footer-column">
           <h3>Agency</h3>
-          <a href={base + "#agency"}>About Thryve</a>
+          <a href={"/" + localSlug + "/"}>Delhi &amp; Noida</a>
+          <a href="/about/">About Thryve</a>
+          <a href="/contact/">Contact Thryve</a>
           <a href={base + "#process"}>Our process</a>
           <a href={base + "#approach"}>Our approach</a>
           <button onClick={open} aria-haspopup="dialog">
@@ -311,7 +318,7 @@ export function App({ consent, slug = "", setup }) {
                     <div className="steps">
                       <p>
                         Thryve is a creative marketing agency for fashion
-                        brands, based in India.
+                        brands in Delhi and Noida. We work entirely online.
                       </p>
                       <p>
                         We turn new collections into first orders and repeat
@@ -389,12 +396,12 @@ export function Site({ slug, setup }) {
   if (
     slug &&
     !Object.hasOwn(policies, slug) &&
-    !Object.hasOwn(specialties, slug)
+    !Object.hasOwn(specialties, slug) && !Object.hasOwn(information, slug) && slug !== localSlug
   )
     return <Missing />;
   return (
     <>
-      {Object.hasOwn(policies, slug) ? (
+      {Object.hasOwn(information, slug) ? <Information slug={slug} /> : slug === localSlug ? <Local /> : Object.hasOwn(policies, slug) ? (
         <Policy slug={slug} consent={consent} />
       ) : (
         <App consent={consent} slug={slug} setup={setup} />

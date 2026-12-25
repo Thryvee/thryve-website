@@ -7,10 +7,14 @@ import { join } from "node:path";
 import { policies, calendly } from "./src/legal.js";
 import { specialties } from "./src/services.js";
 
+import { localSlug, localPage, serviceAreas } from "./src/locationData.js";
+import { information } from "./src/information.js";
+const pageServices = { ...specialties, [localSlug]: localPage };
+
 const origin = "https://thhryve.com/";
 const social = origin + "thryve-fashion.jpg";
 const descriptions = {
-  "": "Thryve is an India-based creative marketing agency for fashion brands. Plan collection launches, paid social campaigns, ecommerce conversion and retention.",
+  "": "Thryve is a creative marketing agency serving fashion brands in Delhi and Noida. Explore collection launches, paid social, ecommerce conversion and retention.",
   privacy:
     "How Thryve uses website and booking information, how long it is kept and how to contact us in India with a privacy request.",
   cookies:
@@ -30,18 +34,20 @@ const esc = (text) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;");
 function metadata(slug) {
-  const service = specialties[slug],
+  const service = pageServices[slug],
+    info = information[slug],
     policy = policies[slug],
     missing = slug === "404";
   const name =
     service?.title ||
+    info?.title ||
     policy ||
-    (missing ? "Page not found" : "Fashion Marketing Agency in India");
-  const title = name + " — Thryve";
-  const description = service?.summary || descriptions[slug];
+    (missing ? "Page not found" : "Online Fashion Marketing Agency in India");
+  const title = info ? info.title : name + " — Thryve";
+  const description = service?.summary || info?.summary || descriptions[slug];
   const org = { "@id": origin + "#organization" };
   const site = { "@id": origin + "#website" };
-  const services = Object.entries(specialties).map(([id, data]) => ({
+  const services = Object.entries(pageServices).map(([id, data]) => ({
     "@type": "Service",
     "@id": url(id) + "#service",
     name: data.heading,
@@ -49,20 +55,33 @@ function metadata(slug) {
     serviceType: data.name,
     url: url(id),
     provider: org,
+    areaServed: serviceAreas,
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: origin + "contact/",
+    },
   }));
   const graph = [
     {
       ...org,
       "@type": "Organization",
       name: "Thryve",
-      legalName: "Thryve",
+      areaServed: serviceAreas,
       url: origin,
       logo: origin + "mark.svg",
       image: social,
       email: "info@thhryve.com",
       telephone: "+918002261848",
       address: { "@type": "PostalAddress", addressCountry: "IN" },
-      description: descriptions[""],
+      description: descriptions[""] + " Services are delivered entirely online.",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer enquiries",
+        email: "info@thhryve.com",
+        telephone: "+918002261848",
+        url: origin + "contact/",
+        availableLanguage: "English",
+      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Fashion marketing services",
@@ -82,7 +101,7 @@ function metadata(slug) {
     },
     ...services,
     {
-      "@type": "WebPage",
+      "@type": slug === "about" ? "AboutPage" : slug === "contact" ? "ContactPage" : "WebPage",
       "@id": url(slug) + "#webpage",
       url: url(slug),
       name: title,
@@ -92,7 +111,7 @@ function metadata(slug) {
       publisher: org,
       ...(service
         ? { mainEntity: { "@id": url(slug) + "#service" } }
-        : !slug
+        : !slug || info
           ? { about: org }
           : {}),
       ...(slug
@@ -109,7 +128,7 @@ function metadata(slug) {
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: service?.heading || policy,
+                  name: service?.heading || info?.heading || policy,
                   item: url(slug),
                 },
               ],
@@ -174,8 +193,9 @@ function staticPages() {
       const html = readFileSync(join(dir, "index.html"), "utf8");
       const routes = [
         "",
-        ...Object.keys(specialties),
+        ...Object.keys(pageServices),
         ...Object.keys(policies),
+        ...Object.keys(information),
       ];
       for (const slug of [...routes, "404"]) {
         const missing = slug === "404";
