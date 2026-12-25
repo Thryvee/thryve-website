@@ -1,7 +1,3 @@
-import Information from "./Information.jsx";
-import { information } from "./information";
-import Local from "./Local.jsx";
-import { localSlug } from "./locationData";
 import { useLayoutEffect, useState, useRef } from "react";
 import { ServicePage, Missing } from "./Editorial";
 import { specialties } from "./services";
@@ -121,9 +117,7 @@ function Footer({ open, consent, detail }) {
         </div>
         <div className="footer-column">
           <h3>Agency</h3>
-          <a href={"/" + localSlug + "/"}>Delhi &amp; Noida</a>
-          <a href="/about/">About Thryve</a>
-          <a href="/contact/">Contact Thryve</a>
+          <a href={base + "#agency"}>About Thryve</a>
           <a href={base + "#process"}>Our process</a>
           <a href={base + "#approach"}>Our approach</a>
           <button onClick={open} aria-haspopup="dialog">
@@ -396,12 +390,12 @@ export function Site({ slug, setup }) {
   if (
     slug &&
     !Object.hasOwn(policies, slug) &&
-    !Object.hasOwn(specialties, slug) && !Object.hasOwn(information, slug) && slug !== localSlug
+    !Object.hasOwn(specialties, slug)
   )
     return <Missing />;
   return (
     <>
-      {Object.hasOwn(information, slug) ? <Information slug={slug} /> : slug === localSlug ? <Local /> : Object.hasOwn(policies, slug) ? (
+      {Object.hasOwn(policies, slug) ? (
         <Policy slug={slug} consent={consent} />
       ) : (
         <App consent={consent} slug={slug} setup={setup} />
